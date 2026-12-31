@@ -52,17 +52,35 @@ jobs:
         run: |
           node araclar/paket.mjs onceki "${{ steps.sayfa.outputs.base_url }}"
           cp -r assets/veri "$RUNNER_TEMP/eski"
+          curl -sfo /dev/null "${{ steps.sayfa.outputs.base_url }}/paket.json" || echo ILK=1 >> "$GITHUB_ENV"
 
-      # Kaynaklar arada bir yanıt vermez; yarım saat arayla üç kez denenir
+      # Sonuç, çalışmanın özet sayfasında satır satır görünür: hangi kaynak bu sunucuya yanıt veriyor?
+      - name: Kaynaklara ulaşılıyor mu?
+        run: |
+          for adres in https://api.ibb.gov.tr/iett/UlasimAnaVeri/HatDurakGuzergah.asmx https://data.ibb.gov.tr/ https://overpass-api.de/api/status \
+              https://routing.openstreetmap.de/ https://sehirhatlari.istanbul/ https://www.havabus.com/; do
+            sonuc=$(curl -sS -o /dev/null -m 25 -A 'istrota-veri-araci/1.0' -w '%{http_code}, %{time_total} sn' "$adres" 2>&1 | tr '\n' ' ') || true
+            echo "::notice title=Kaynak::$adres $sonuc"
+          done
+
+      # Kaynaklar arada bir yanıt vermez; çeyrek saat arayla üç kez denenir. Yayında hiç paket yoksa depodaki veri yayımlanır.
       - name: Verileri çek
         run: |
+          set -o pipefail
           yer=--yersiz; [ "$(date +%d)" = 01 ] && yer=
+          mkdir -p araclar/.onbellek
           for deneme in 1 2 3; do
-            node araclar/veri-guncelle.mjs $yer && exit 0
+            node araclar/veri-guncelle.mjs $yer 2>&1 | tee "$RUNNER_TEMP/cikti.txt" && exit 0
+            neden=$(grep -m1 -E '^[A-Za-z]*Error:' "$RUNNER_TEMP/cikti.txt" | cut -c1-300 || true)
+            echo "::warning title=Deneme $deneme::${neden:-neden yazılmadı}"
             rm -rf assets/veri && cp -r "$RUNNER_TEMP/eski" assets/veri
             [ $deneme = 3 ] || sleep 900
           done
-          echo 'Veri kaynaklarına üç denemede de ulaşılamadı.' > araclar/.onbellek/durum.md
+          if [ -n "$ILK" ]; then
+            echo "Kaynaklara ulaşılamadı, ilk paket depodaki veriyle yayımlandı: ${neden:-neden yazılmadı}" > araclar/.onbellek/rapor.txt
+            exit 0
+          fi
+          echo "Veri kaynaklarına üç denemede de ulaşılamadı: ${neden:-neden yazılmadı}" > araclar/.onbellek/durum.md
           exit 1
 
       - name: Denetle ve paketle
