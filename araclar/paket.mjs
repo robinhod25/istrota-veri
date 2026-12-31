@@ -35,7 +35,7 @@ export function check(now, before) {
   }
   const known = new Set(patterns.map(p => p[0])), strange = times.filter(r => !known.has(r[0])).length
   if (strange > times.length * 0.02) broken.push(`güzergâhı olmayan ${strange} tarife satırı`)
-  for (const [name, least] of [['yerler.tsv', 20000], ['girisler.tsv', 600], ['ucretler.tsv', 70], ['istasyon-bilgi.tsv', 100], ['takvim.tsv', 7], ['ayarlar.tsv', 3], ['hatlar.tsv', 800], ['tarife.tsv', 3000]])
+  for (const [name, least] of [['yerler.tsv', 20000], ['girisler.tsv', 600], ['ucretler.tsv', 70], ['istasyon-bilgi.tsv', 100], ['takvim.tsv', 7], ['ayarlar.tsv', 3], ['hatlar.tsv', 700], ['tarife.tsv', 3000]])
     if (rows(now, name).length < least) broken.push(`${name} eksik: ${rows(now, name).length} satır`)
 
   for (const [name, part] of [['duraklar.tsv', 0.95], ['hatlar.tsv', 0.95], ['guzergahlar.tsv', 0.95], ['tarife.tsv', 0.93], ['girisler.tsv', 0.95], ['yerler.tsv', 0.9]]) {

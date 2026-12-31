@@ -17,8 +17,8 @@ const ascii = s => s.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u030
 const kurus = s => Math.round(parseFloat(s.replace(/\./g, '').replace(',', '.')) * 100)
 const numbers = line => [...line.matchAll(/\d{1,3}(?:\.\d{3})*,\d{2}/g)].map(m => kurus(m[0]))
 
-/** [istanbulkart], [minibus], [taksi]: PDF'lerin metni. Eksik satırda hata verir. */
-export function parseFares({ istanbulkart, minibus, taksi }) {
+/** [istanbulkart], [taksi]: PDF'lerin metni. Eksik satırda hata verir. */
+export function parseFares({ istanbulkart, taksi }) {
   const text = istanbulkart.replace(/[–—]/g, '-'), lines = text.split(/\r?\n/), rows = []
   const from = (a, b) => { const i = lines.findIndex(l => a.test(ascii(l))); if (i < 0) throw new Error('bölüm yok: ' + a)
     const j = lines.findIndex((l, k) => k > i && b.test(ascii(l))); return lines.slice(i, j < 0 ? undefined : j) }
@@ -50,8 +50,6 @@ export function parseFares({ istanbulkart, minibus, taksi }) {
     [/istinye ?- ?cubuklu/, 'istinye-cubuklu'], [/beykoz ?- ?yenikoy/, 'beykoz-yenikoy'], [/karakoy-bostanci/, 'karakoy-bostanci'], [/asiyan-uskudar/, 'asiyan-uskudar'],
     [/beykoz-sariyer/, 'beykoz-sariyer'], [/cengelkoy-kabatas/, '*cengelkoy'], [/bostanci-moda/, '*ugramali']
   ]) { const v = pick(sea, test); keys.forEach(k => put('vapur', k, v)) }
-  const harem = from(/^\s*2\. ido/, /^\s*3\. sehir/)
-  put('vapur', 'sirkeci-harem', [pick(harem, /yolcu \(tam\)/, 1)[0], pick(harem, /yolcu \(ogrenci\)/, 1)[0], pick(harem, /yolcu \(sosyal/, 1)[0]])
   const onward = from(/^\s*4\. aktarma/, /^\s*5\. adalar/)
   ;[/^\s*1\. ?aktarma/, /^\s*2\. ?aktarma/, /^\s*3\. ?aktarma/].forEach((t, i) => put('vapuraktarma', i + 1, pick(onward, t)))
   put('vapur', '*adalar', pick(from(/^\s*5\. adalar/, /^\s*6\. ido/), /^\s*ilk binis/))
@@ -63,11 +61,6 @@ export function parseFares({ istanbulkart, minibus, taksi }) {
   const passes = from(/^\s*7\. sinirli/, /^\s*8\. mavi/).filter(l => /gecislik bilet/.test(ascii(l)) && numbers(l).length === 1).map(l => numbers(l)[0])
   if (passes.length !== 12) throw new Error('sınırlı bilet fiyatları eksik: ' + passes.length)
   passes.forEach((v, i) => put('bilet', i + 1, [v]))
-
-  const van = minibus.replace(/[–—]/g, '-').split(/\r?\n/)
-  for (const to of [4, 7, 11, 15, 20]) { const l = van.find(l => new RegExp(`^\\s*\\d+ ?- ?${to} KM`).test(l)); if (!l) throw new Error('minibüs basamağı yok: ' + to); put('minibus', to, [numbers(l)[0]]) }
-  const extra = /(\d+,\d{2}) TL\)/.exec(van.find(l => /20 Km/i.test(l) && /TL\)/.test(l)) ?? ''); if (!extra) throw new Error('minibüs km farkı yok')
-  put('minibus', 'km', [kurus(extra[1])])
 
   // İlk tablo sarı taksidir
   const cab = taksi.split(/\r?\n/), open = cab.findIndex(l => /TL\/KM/.test(l)), least = cab.find(l => /NIMUM .CRET/i.test(ascii(l).toUpperCase()))
@@ -91,13 +84,13 @@ const HEAD = '# Ücretler, kuruş: tür, anahtar, tam, öğrenci, öğretmen ve 
 const text = rows => HEAD + rows.map(r => r.join('\t')).join('\n') + '\n'
 
 /**
- * PDF'ten hat hat çözülemeyen ücretler (dolmuş, havalimanı otobüsü): elle-ucretler.tsv. Dosya eski tarifeden kalmışsa
+ * PDF'ten hat hat çözülemeyen ücretler (havalimanı otobüsü): elle-ucretler.tsv. Dosya eski tarifeden kalmışsa
  * tutarlar tam bilet kadar artmış sayılır ve elle bakılması için uyarı yazılır.
  */
 function byHand(fresh, problems) {
   const list = readFares(path.join(path.dirname(fileURLToPath(import.meta.url)), 'elle-ucretler.tsv')), base = list.find(r => r[0] === 'tarife'), rows = list.filter(r => r !== base)
   if (base[1] === fresh[0][1]) return rows
-  problems.push(`Yeni tarife var (${fresh[0][1]}): araclar/elle-ucretler.tsv içindeki dolmuş ve havalimanı otobüsü ücretleri elle güncellenmeli, şimdilik oranla artırıldı`)
+  problems.push(`Yeni tarife var (${fresh[0][1]}): araclar/elle-ucretler.tsv içindeki havalimanı otobüsü ücretleri elle güncellenmeli, şimdilik oranla artırıldı`)
   const rate = fresh.find(r => r[0] === 'aktarma')[2] / base[2]
   return rows.map(([kind, key, full]) => [kind, key, Math.round(full * rate / 100) * 100])
 }
@@ -113,7 +106,7 @@ export async function updateFares(folder, agent, problems) {
     const pdf = path.join(os.tmpdir(), `ucret-${process.pid}.pdf`); fs.writeFileSync(pdf, await load(new URL(encodeURI(decodeURI(link)), ROOT).href))
     try { return execFileSync('pdftotext', ['-layout', '-enc', 'UTF-8', pdf, '-']).toString('utf8') } finally { fs.rmSync(pdf, { force: true }) }
   }
-  const fresh = parseFares({ istanbulkart: await read(/istanbulkart\.pdf$/), minibus: await read(/minib.*tarifesi\.pdf$/), taksi: await read(/taksi-tasima.*tarifesi\.pdf$/) })
+  const fresh = parseFares({ istanbulkart: await read(/istanbulkart\.pdf$/), taksi: await read(/taksi-tasima.*tarifesi\.pdf$/) })
   const all = [...fresh, ...byHand(fresh, problems)]
   const bad = sensible(all, old); if (bad) { problems.push('Yeni ücret tablosu elle bakılmalı, eskisi korundu: ' + bad); return [] }
   const value = r => r.join('|'), changed = all.filter(r => !old.some(o => value(o) === value(r)))

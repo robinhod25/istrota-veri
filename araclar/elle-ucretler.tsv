@@ -1,6 +1,4 @@
 # PDF'ten kendiliğinden okunamayan ücretler, kuruş. İlk satır bu tutarların ait olduğu tarife ve o günkü tam bilet.
 tarife	2026-07-20	4620
-# Dolmuşta en kısa hat; havalimanında hat hat
-dolmus		5500
 havalimani	SG-1	30030
 havalimani	SG-2	48510

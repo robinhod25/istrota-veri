@@ -11,7 +11,7 @@
 //   Metro İstanbul API (api.ibb.gov.tr)            metro, tramvay, füniküler: sefer saati, ücret
 //   tcddtasimacilik.gov.tr                         Marmaray, M11, T6: sefer saatleri (resmi-seferler.mjs)
 //   sehirhatlari.istanbul                          vapur: güncel tarife
-//   data.ibb.gov.tr GTFS (2024'te bitmiş)          iskeleler, Turyol, Dentur, İDO, minibüs, dolmuş
+//   data.ibb.gov.tr GTFS (2024'te bitmiş)          iskeleler ve deniz yolları
 //   tuhim.ibb.gov.tr                               bütün ücretler, resmî PDF tarifelerden (ucretler.mjs)
 //   data.ibb.gov.tr hat çizgileri (2026)           otobüs ve metro hatlarının resmî yolu (resmi-cizgiler.mjs)
 //   OpenStreetMap (ODbL)                           raylı sistem ve otobüs hat çizgileri, istasyon girişleri (girisler.mjs)
@@ -122,7 +122,7 @@ function fixSpelling() {
   })
   for (const s of stops.values()) {
     s.toward = fix(s.toward); s.area = fix(s.area)
-    if (s.mode !== 'otobus' && s.mode !== 'metrobus' && s.mode !== 'minibus' && s.mode !== 'dolmus') {
+    if (s.mode !== 'otobus' && s.mode !== 'metrobus') {
       const name = fix(s.name)
       if (name !== s.name) console.log('  Yazım düzeltildi: ' + s.name + ' > ' + name)
       s.name = name
@@ -361,7 +361,7 @@ async function iett(osmBus) {
     if (ids.length < 2) continue
     if (!lines.has(code)) lines.set(code, {
       mode: METROBUS.test(code) ? 'metrobus' : 'otobus', name: code, long: title(info.HAT_ADI),
-      color: METROBUS.test(code) ? '#C8102E' : '#1769AA', operator: 'İETT', tariff: tariff.get(code) ?? '', note: ''
+      color: METROBUS.test(code) ? '#D45500' : '#1769AA', operator: 'İETT', tariff: tariff.get(code) ?? '', note: ''
     })
     const p = { id: key, line: code, dir, head: stops.get(ids.at(-1)).name, stops: ids }
     const at = ids.map(s => { const q = stops.get(s); return [q.lat, q.lon] })
@@ -663,7 +663,7 @@ async function railTimes(p, ref, halts, directions, stations, api, info) {
   if (!any) useEstimate()
 }
 
-// ---------------------------------------------------------------- GTFS (minibüs, dolmuş, özel vapurlar)
+// ---------------------------------------------------------------- GTFS (iskeleler ve deniz yolları)
 
 function csv(buffer) {
   let text = new TextDecoder('utf-8').decode(buffer)
@@ -674,22 +674,18 @@ function csv(buffer) {
 }
 
 const seaParts = new Map() // "KADIKOY>EMINONU" -> çizgi
-const loose = []           // çizgisi yayımlanmamış minibüs ve dolmuşlar, sonda yola oturtulur
 
 async function gtfs() {
   const base = 'https://data.ibb.gov.tr/dataset/121a9892-7945-419a-9b89-49f6083926df/resource/'
   const f = (n, id) => get(`gtfs-${n}.csv`, `${base}${id}/download/${n}.csv`).then(csv)
-  const [routes, trips, gstops, stimes, freq, cal, shapes] = await Promise.all([
+  const [routes, trips, gstops, stimes, shapes] = await Promise.all([
     f('routes', '36b554c7-cae0-4b7e-978f-fc6a43664e88'), f('trips', 'dcee1700-e59f-4a5f-8009-f602045a4507'),
     f('stops', 'd1f7c258-bbc1-406f-9ab2-7a7c1797c673'), f('stop_times', 'ac646b83-3b6f-4ca2-afb4-9071ab44d9af'),
-    f('frequencies', 'a4c86ce6-64da-41e2-9584-5d83b5fb895c'), f('calendar', 'c84ca913-29ac-4f15-87cd-076aef3dccd6'),
     f('shapes', '83317085-aa56-41b0-9447-ea579567f2cb')
   ])
   const group = (list, k) => { const m = new Map(); for (const x of list) { if (!m.has(x[k])) m.set(x[k], []); m.get(x[k]).push(x) } return m }
-  const stopOf = new Map(gstops.map(s => [s.stop_id, s])), timesOf = group(stimes, 'trip_id'), freqOf = group(freq, 'trip_id'), shapeOf = group(shapes, 'shape_id')
-  const calOf = new Map(cal.map(c => [c.service_id, c])), routeOf = new Map(routes.map(r => [r.route_id, r]))
-  const KIND = { 37: ['minibus', '#0F766E', 'Minibüs', 'm'], 19: ['dolmus', '#B45309', 'Taksi dolmuş', 'd'], 48: ['vapur', '#0369A1', 'Turyol', 'v'], 33: ['vapur', '#0E7490', 'Dentur Avrasya', 'v'], 20: ['vapur', '#155E75', 'İDO', 'v'] }
-  const found = new Map()
+  const stopOf = new Map(gstops.map(s => [s.stop_id, s])), timesOf = group(stimes, 'trip_id'), shapeOf = group(shapes, 'shape_id')
+  const routeOf = new Map(routes.map(r => [r.route_id, r]))
   for (const t of trips) {
     const r = routeOf.get(t.route_id); if (!r) continue
     const seq = (timesOf.get(t.trip_id) ?? []).sort((a, b) => a.stop_sequence - b.stop_sequence).filter(s => stopOf.has(s.stop_id))
@@ -704,41 +700,9 @@ async function gtfs() {
         if (s) names.forEach((n, i) => { if (i) { const part = s.points.slice(s.index[i - 1], s.index[i] + 1), k = names[i - 1] + '>' + n; if (!seaParts.has(k) || lengthOf(part) < lengthOf(seaParts.get(k))) seaParts.set(k, part) } })
       }
     }
-    if (r.agency_id === '6') { seq.forEach((s, i) => { const n = pier(stopOf.get(s.stop_id).stop_name); if (!piers.has(n)) piers.set(n, { name: title(stopOf.get(s.stop_id).stop_name.replace(/\s*ŞH\.?.*$/, '')), at: at[i] }) }); continue }
-    const kind = KIND[r.agency_id], c = calOf.get(t.service_id)
-    if (!kind || !c || c.end_date < '20240101') continue
-    const key = `${r.route_id}|${seq.map(s => s.stop_id).join(',')}`
-    if (!found.has(key)) found.set(key, { r, kind, seq, at, line, trips: [] })
-    found.get(key).trips.push({ t, c, start: minutes(seq[0].departure_time), length: minutes(seq.at(-1).arrival_time) - minutes(seq[0].departure_time) })
+    if (r.agency_id === '6') { seq.forEach((s, i) => { const n = pier(stopOf.get(s.stop_id).stop_name); if (!piers.has(n)) piers.set(n, { name: title(stopOf.get(s.stop_id).stop_name.replace(/\s*ŞH\.?.*$/, '')), at: at[i] }) }) }
   }
-  const count = new Map()
-  for (const g of [...found.values()].sort((a, b) => b.seq.length - a.seq.length)) {
-    const [mode, color, operator, prefix] = g.kind, id = `${prefix}${g.r.route_id}`
-    const n = (count.get(id) ?? 0) + 1; if (n > 6) continue
-    if (!lines.has(id)) lines.set(id, {
-      mode, name: mode === 'vapur' ? operator.split(' ')[0] : operator === 'Minibüs' ? clean(g.r.route_short_name) || 'Minibüs' : 'Dolmuş',
-      long: title(g.r.route_long_name || g.r.route_short_name), color, operator, tariff: '', note: 'eski'
-    })
-    const ids = g.seq.map(s => { const q = stopOf.get(s.stop_id), sid = 'g' + s.stop_id
-      if (!stops.has(sid)) stops.set(sid, { name: clean(q.stop_name), lat: +q.stop_lat, lon: +q.stop_lon, mode, area: '', toward: '' }); return sid })
-    const p = { id: `${id}|${n}`, line: id, dir: g.trips[0].t.direction_id === '1' ? 'D' : 'G', head: stops.get(ids.at(-1)).name, stops: ids, source: 'gtfs' }
-    const s = g.line.length > 1 && snap(g.line, g.at, 200, 600); if (s) Object.assign(p, s)
-    const rough = !s && mode !== 'vapur' && [p, g.at]
-    const entry = {}; let has = false
-    for (const { t, c, start } of g.trips) for (const [day, on] of [['I', c.wednesday], ['C', c.saturday], ['P', c.sunday]]) {
-      if (on !== '1') continue
-      const fr = freqOf.get(t.trip_id)
-      if (fr) for (const q of fr) { times.push([p.id, day, 'F', `${minutes(q.start_time)} ${minutes(q.end_time)} ${Math.max(1, Math.round(q.headway_secs / 60))}`]); has = true }
-      else { (entry[day] ??= []).push(start); has = true }
-    }
-    if (!has) continue
-    count.set(id, n); patterns.push(p); if (rough) loose.push(rough)
-    Object.entries(entry).forEach(([day, list]) => addTimes(p.id, day, list))
-    const typical = g.trips.map(x => x.length).sort((a, b) => a - b)[g.trips.length >> 1]
-    const km = lengthOf(p.points ?? g.at) / 1000
-    spread(p, typical > 1 && typical < 240 ? typical : km / (mode === 'vapur' ? 20 : 17) * 60 + 1)
-  }
-  log(`GTFS: ${[...count.keys()].length} hat (minibüs, dolmuş, özel vapur)`)
+  log(`GTFS: ${piers.size} iskele, ${seaParts.size} deniz yolu`)
 }
 
 // ---------------------------------------------------------------- Şehir Hatları
@@ -990,7 +954,7 @@ async function airport() {
     lines.set(code, { mode: 'havalimani', name: code.replace('HB-', 'Havabüs '), long, color: '#B45309', operator: 'Havabüs', tariff: 'SABİT ' + fare, note: '' })
     add(code, 'G', path, duration, read(there)); add(code, 'D', [...path].reverse(), duration, read(back))
   } catch (e) { problems.push(`Havabüs okunamadı (${code}): ${e.message}`) }
-  await roads([...waiting, ...loose])
+  await roads(waiting)
   waiting.forEach(([p]) => spread(p, p.minutes))
   log(`Havalimanı servisleri: ${new Set(waiting.map(w => w[0].line)).size} hat`)
 }
