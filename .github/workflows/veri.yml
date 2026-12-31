@@ -1,0 +1,110 @@
+# Bütün ulaşım verisini her gece çeker, denetler ve GitHub Pages'te yayımlar. Uygulama oradan okur.
+# Kurulum ve bakım: README.md
+name: Veri
+
+on:
+  schedule:
+    - cron: '20 0 * * *' # 03.20, İstanbul
+  workflow_dispatch:
+    inputs:
+      onayla:
+        description: 'Beklenmeyen azalmayı beklemeden yayımla'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write # ayda bir assets/veri yenilenir
+  pages: write
+  id-token: write
+  issues: write
+
+concurrency:
+  group: veri
+
+jobs:
+  veri:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150 # ilk çalışmada eksik yol çizgileri tek tek istenir
+    environment:
+      name: github-pages
+      url: ${{ steps.yayin.outputs.page_url }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TZ: Europe/Istanbul
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: PDF okuyucu
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - id: sayfa
+        uses: actions/configure-pages@v6
+
+      # Yol çizgileri ve 250 MB'lık resmî hat dosyasının özeti her gece yeniden istenmesin
+      - uses: actions/cache/restore@v6
+        with:
+          path: araclar/.onbellek
+          key: veri-${{ github.run_id }}
+          restore-keys: veri-
+
+      - name: Yayındaki son veriyi al
+        run: |
+          node araclar/paket.mjs onceki "${{ steps.sayfa.outputs.base_url }}"
+          cp -r assets/veri "$RUNNER_TEMP/eski"
+
+      # Kaynaklar arada bir yanıt vermez; yarım saat arayla üç kez denenir
+      - name: Verileri çek
+        run: |
+          yer=--yersiz; [ "$(date +%d)" = 01 ] && yer=
+          for deneme in 1 2 3; do
+            node araclar/veri-guncelle.mjs $yer && exit 0
+            rm -rf assets/veri && cp -r "$RUNNER_TEMP/eski" assets/veri
+            [ $deneme = 3 ] || sleep 900
+          done
+          echo 'Veri kaynaklarına üç denemede de ulaşılamadı.' > araclar/.onbellek/durum.md
+          exit 1
+
+      - name: Denetle ve paketle
+        run: node araclar/paket.mjs yayinla "$RUNNER_TEMP/eski" yayin ${{ inputs.onayla && '--onayla' || '' }}
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: yayin
+      - id: yayin
+        uses: actions/deploy-pages@v5
+
+      # Depoda 60 gün hareket olmazsa GitHub zamanlanmış işleri durdurur; bu kayıt hem onu önler
+      # hem de yeni uygulama sürümü çıkarırken güncel veriyi hazır tutar
+      - name: Ayda bir depodaki veriyi yenile
+        run: |
+          son=$(git log -1 --format=%ct -- assets/veri/surum.json || echo 0)
+          [ $(( $(date +%s) - ${son:-0} )) -gt 2160000 ] || exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/veri
+          git commit -m "Aylık veri: $(date +%F)" && git push
+
+      # Elle bakılması gereken her şey tek kayıtta durur; yalnız değişince yorum yazılır (e-posta gelir)
+      - name: Elle bakılacakları bildir
+        if: always()
+        run: |
+          [ -f araclar/.onbellek/durum.md ] || exit 0
+          no=$(gh issue list --state open --label veri --json number --jq '.[0].number // empty')
+          if [ ! -s araclar/.onbellek/durum.md ]; then
+            [ -z "$no" ] || gh issue close "$no" --comment 'Bakılacak bir şey kalmadı.'
+            exit 0
+          fi
+          if [ -z "$no" ]; then
+            gh label create veri --force --description 'Günlük veri paketi' >/dev/null
+            gh issue create --title 'Veri: elle bakılacaklar' --label veri --body-file araclar/.onbellek/durum.md
+          elif [ "$(gh issue view "$no" --json body --jq .body | tr -d '\r' | sed -e :a -e '/^\n*$/{$d;N;ba' -e '}')" != "$(cat araclar/.onbellek/durum.md)" ]; then
+            gh issue edit "$no" --body-file araclar/.onbellek/durum.md
+            gh issue comment "$no" --body-file araclar/.onbellek/durum.md
+          fi
+
+      - uses: actions/cache/save@v6
+        if: always()
+        with:
+          path: araclar/.onbellek
+          key: veri-${{ github.run_id }}
