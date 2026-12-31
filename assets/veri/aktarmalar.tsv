@@ -1,0 +1,47 @@
+# Raylı sistem aktarmaları: yol ve kapı. Her satır iki yönde geçerlidir.
+# Kolonlar: durak kodları A, durak kodları B (metrobus: bütün metrobüs durakları), yol (ic: istasyonun içinden, sokak: kapıdan çıkıp),
+#   A'nın kapıları, B'nin kapıları (virgülle), yöne göre A'dan çıkış (güzergâh=kapı;...), kaynak
+# Her aktarmada kartın yeniden okutulduğu varsayılır. Aynı bilet katındaki aktarmalar koddadır: Entrances.kt, Transfers.sameHall. Kapısı boş olanda en yakın kapı seçilir.
+# Tabelalar: Wikimedia Commons fotoğrafları (CC BY-SA). Vikipedi (CC BY-SA 4.0). Kontrol: 2026-12-31
+rM1A-YENIKAPI,rM1B-YENIKAPI	rM2-YENIKAPI	ic				M2 bilet holü fotoğrafı, 2026-08
+rM1A-YENIKAPI,rM1B-YENIKAPI,rM2-YENIKAPI	rB1-YENIKAPI,rT6-YENIKAPI	ic				M1 çıkış tabelası, 2026-08; ortak salonda Marmaray turnikeleri
+rT6-YENIKAPI	rB1-YENIKAPI	ic				M1 çıkış tabelası, 2026-08
+rM1A-ZEYTINBURNU	rT1-ZEYTINBURNU	sokak	1			Yön tabelası, 2022-07
+rM1A-BAKIRKOY_INCIRLI	rM3-INCIRLI	sokak	2	3		İki istasyonun çıkış tabelası, 2026-07 ve 2026-08
+rM1A-YENIBOSNA	rM9-YENIBOSNA	ic				Çıkış tabelaları 2026-08, M9 bilet holü 2024-03
+rM1B-KIRAZLI	rM3-KIRAZLI	ic				İki hattın aktarma katı ve bilet holü fotoğrafları, 2026-08
+rM2-LEVENT	rM6-LEVENT	ic				İki hattın bilet holü fotoğrafları
+rM2-GAYRETTEPE	rM11-GAYRETTEPE	ic		3		M11 perondan çıkış tabelası, 2024-01
+rM2-SISLI	rM7-MECIDIYEKOY	ic		4		M7 çıkış tabelası ve M2 yön tabelası, 2020-11; Metro İstanbul giriş listesi
+rM2-TAKSIM	rF1-TAKSIM	ic				Vikipedi istasyon planı: ayrı bilet holleri
+rM3-OZGURLUK_MEYDANI	rB1-BAKIRKOY	sokak	4			M3 çıkış tabelası, 2026-06
+rM7-MAHMUTBEY	rM3-MAHMUTBEY	ic			rM3|G=1;rM3|D=2	M7 çıkış tabelası, 2022-08; Vikipedi
+rM3-KAYASEHIR_MERKEZ	rM11-KAYASEHIR	sokak		1		M11 çıkış tabelası, 2026-06
+rM4-AYRILIK_CESMESI	rB1-AYRILIK_CESMESI	ic				M4 çıkış tabelası 2026-08, iki hattın turnike fotoğrafları
+rM4-YENISAHRA	rM12-YENISAHRA	ic				M12 bilet holü ve çıkış tabelası, 2026-12
+rM4-KOZYATAGI	rM8-KOZYATAGI	ic	5	2		M4 yön tabelası 2023-01, M8 çıkış tabelası 2026-12
+rM5-USKUDAR	rB1-USKUDAR	sokak	2,3	3,4		İki istasyonun çıkış tabelası, 2022-05
+rM5-CARSI	rM12-CARSI	ic				M12 bilet holü ve çıkış tabelası, 2026-12
+rM5-DUDULLU	rM8-DUDULLU	ic				M8 bilet holü 2023-04, çıkış tabelası 2023-01
+rM6-BOGAZICI_UNIVERSITESI_HISARUSTU	rF4-RUMELI_HISARUSTU	ic				İki hattın bilet holü fotoğrafları, 2022-10
+rM7-KARADENIZ_MAHALLESI	rT4-KIPTAS_VENEZIA	sokak	5			M7 çıkış tabelası; Metro İstanbul giriş listesi
+rM7-ALIBEYKOY	rT5-ALIBEYKOY_METRO	sokak	2			M7 çıkış tabelası, 2022-10; Metro İstanbul giriş listesi
+rM7-KAGITHANE	rM11-KAGITHANE	sokak	1	1		M11 çıkış tabelası, 2023-01; yerdeki yön okları
+rM8-BOSTANCI	rB1-BOSTANCI	sokak	1			M8 çıkış tabelası, 2026-11
+rM9-ATAKOY	rB1-ATAKOY	ic				M9 çıkış tabelası ve bilet holü, 2024-03
+rM9-OLIMPIYAT	rM11-OLIMPIYATKOY	sokak		1		M11 çıkış tabelası, 2026-06
+rM11-HALKALI	rB1-HALKALI,rB2-HALKALI	sokak	2			M11 çıkış tabelası, 2026-06
+rB1-HALKALI	rB2-HALKALI	ic				Vikipedi istasyon planı: peronları üst geçit bağlar
+rT6-KAZLICESME	rB1-KAZLICESME	ic				Vikipedi istasyon planı: ayrı bilet holleri
+rM12-TUTUNCU_MEHMET_EFENDI	rB1-GOZTEPE	sokak	2			M12 çıkış listesi (Vikipedi)
+rT1-KABATAS	rF1-KABATAS	ic				Vikipedi: bilet holü katında ortak alan, ayrı bilet holleri
+rM4-UNALAN	metrobus	sokak	3,5			M4 çıkış tabelası; Metro İstanbul giriş listesi
+rM5-ALTUNIZADE	metrobus	sokak	3,4			M5 çıkış tabelası; Metro İstanbul giriş listesi
+rM3-INCIRLI	metrobus	sokak	1,2			M3 çıkış tabelası, 2026-08
+rM1A-BAKIRKOY_INCIRLI	metrobus	sokak	1			M1A çıkış tabelası, 2026-07
+rM1A-YENIBOSNA,rM9-YENIBOSNA	metrobus	sokak	1			Çıkış tabelaları, 2026-08
+rM7-MECIDIYEKOY	metrobus	sokak	2			M7 çıkış tabelası, 2020-10
+rM2-GAYRETTEPE	metrobus	ic				Metro İstanbul giriş listesi (Ekim 2026): M2 tünelinin metrobüs çıkışları
+rM11-GAYRETTEPE	metrobus	ic	3			M11 perondan çıkış tabelası, 2024-01
+rM2-SISLI	metrobus	ic				Metro İstanbul giriş listesi (Ekim 2026): metrobüs çıkışları
+rM2-SISHANE	rF2-BEYOGLU	sokak				Vikipedi: istasyon dışından, İstiklal Caddesi girişi

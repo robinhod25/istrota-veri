@@ -1,0 +1,13 @@
+# Resmî tatiller: ilk gün (yıllık olanlarda ay-gün), kaç gün, ad. Kaynak: Diyanet (vakithesaplama.diyanet.gov.tr).
+# Listede olmayan yılların bayramları hicri takvimden hesaplanır. İdari izin gibi tek seferlik günler buraya eklenebilir.
+01-01	1	Yılbaşı
+04-23	1	23 Nisan
+05-01	1	1 Mayıs
+05-19	1	19 Mayıs
+07-15	1	15 Temmuz
+08-30	1	30 Ağustos
+10-29	1	29 Ekim
+2027-03-09	3	Ramazan Bayramı
+2027-05-16	4	Kurban Bayramı
+2028-02-26	3	Ramazan Bayramı
+2028-05-05	4	Kurban Bayramı

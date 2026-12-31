@@ -1,0 +1,82 @@
+# Ücretler, kuruş: tür, anahtar, tam, öğrenci, öğretmen ve 60 yaş. Kaynak: İBB Toplu Ulaşım Ücret Tarifeleri (tuhim.ibb.gov.tr). araclar/ucretler.mjs yazar.
+tarih	2026-07-20
+aktarma	0	4620	2255	3308
+aktarma	1	3440	1121	2116
+aktarma	2	2642	1062	1650
+aktarma	3	1718	926	1121
+banliyo	0	3740	1813	2658
+banliyo	1	2658	795	1595
+banliyo	2	2017	747	1220
+banliyo	3	1275	638	795
+metrobus	1	3308	1458	2047
+metrobus	2	3957	1587	2446
+metrobus	3	4620	1848	2835
+metrobus	9	5281	2109	3308
+metrobus	15	5800	2255	3354
+metrobus	21	6069	2255	3566
+metrobus	27	6267	2255	3566
+metrobus	33	6403	2255	3761
+metrobus	99	6859	2255	3761
+m11	3	3740	1813	2658
+m11	6	4234	2080	3045
+m11	8	4789	2339	3416
+m11	10	5374	2597	3787
+m11	12	5990	2855	4158
+m11	14	6639	3113	4530
+m11	99	7319	3372	4901
+marmaray	7	3740	1813	2658
+marmaray	14	4774	2232	3292
+marmaray	21	5511	2658	3872
+marmaray	28	6356	3023	4508
+marmaray	35	7424	3553	5303
+marmaray	99	8217	3713	5729
+vapur	uskudar-eminonu	5852	2844	4179
+vapur	ortakoy-uskudar	5181	2508	3677
+vapur	kabatas-uskudar	5181	2508	3677
+vapur	ortakoy-kadikoy	7107	3427	5097
+vapur	uskudar-kadikoy	6270	3094	4514
+vapur	kadikoy-kabatas	6270	3094	4514
+vapur	kadikoy-eminonu	6521	3176	4679
+vapur	kadikoy-karakoy	6521	3176	4679
+vapur	kadikoy-besiktas	6521	3176	4679
+vapur	besiktas-uskudar	5015	2443	3592
+vapur	anadolu hisari-kucuksu	5015	2443	3592
+vapur	anadolu hisari-asiyan	5015	2443	3592
+vapur	kucuksu-asiyan	5015	2443	3592
+vapur	istinye-cubuklu	5015	2443	3592
+vapur	beykoz-yenikoy	5097	2508	3677
+vapur	karakoy-bostanci	7690	3761	5517
+vapur	asiyan-uskudar	6853	3345	4931
+vapur	beykoz-sariyer	6104	3010	4344
+vapur	*cengelkoy	6185	3010	4430
+vapur	*ugramali	7690	3761	5517
+vapur	sirkeci-harem	5433	2675	3929
+vapuraktarma	1	4143	1203	2285
+vapuraktarma	2	3428	1142	1777
+vapuraktarma	3	2992	994	1203
+vapur	*adalar	15123	7564	10585
+cift		9240	4490	6600
+bilet	1	6500
+bilet	2	12000
+bilet	3	18500
+bilet	4	23000
+bilet	5	27500
+bilet	6	33000
+bilet	7	38500
+bilet	8	43000
+bilet	9	48000
+bilet	10	53000
+bilet	11	59000
+bilet	12	63500
+minibus	4	4300
+minibus	7	4500
+minibus	11	4600
+minibus	15	4700
+minibus	20	5200
+minibus	km	150
+taksi	acilis	7194
+taksi	km	4792
+taksi	enaz	23000
+dolmus		5500
+havalimani	SG-1	30030
+havalimani	SG-2	48510

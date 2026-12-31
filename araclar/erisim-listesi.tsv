@@ -1,0 +1,17 @@
+# Engelli erişimi kaynakta kapı kapı yazan istasyonlar. girisler.mjs okur.
+# Kolonlar: durak kodu, engelli erişimine uygun olmayan giriş numaraları ("*": hiçbiri uygun değil), kaynak
+# Sayılmayan numaralar aynı kaynağa göre uygundur. Kaynak: Vikipedi istasyon sayfaları (CC BY-SA 4.0). Kontrol: 2026-12-31
+rM7-MAHMUTBEY	*	Vikipedi: engelli erişimi yalnız M3 istasyonunun asansörüyle
+rM4-YENISAHRA	1	Vikipedi
+rM4-ACIBADEM	1	Vikipedi
+rM5-YAMANEVLER	2	Vikipedi
+rM7-CAGLAYAN	1	Vikipedi
+rM5-CEKMEKOY	1	Vikipedi
+rM4-SOGANLIK	1	Vikipedi
+rM5-IMAM_HATIP_LISESI	2	Vikipedi
+rM5-IHLAMURKUYU	2	Vikipedi
+rM7-YENIMAHALLE	1	Vikipedi
+rM5-BAGLARBASI	1,4,5	Vikipedi
+rM7-KAZIM_KARABEKIR	2,3	Vikipedi
+rM7-YESILPINAR	3	Vikipedi
+rM5-CARSI	3	Vikipedi

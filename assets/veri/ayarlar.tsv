@@ -1,0 +1,6 @@
+# Uygulamanın adresleri ve notu: ad, değer. Boş "veri" satırı paket aranmayacağını söyler.
+yol	https://routing.openstreetmap.de
+adres	https://photon.komoot.io/api
+harita	https://tiles.openfreemap.org
+veri	https://robinhod25.github.io/istrota-veri
+not	

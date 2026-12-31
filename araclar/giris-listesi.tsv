@@ -1,0 +1,659 @@
+# Giriş ve çıkışların elle doğrulanan listesi. girisler.mjs OpenStreetMap verisinin üstüne bunu uygular.
+# Kolonlar: OSM kimliği, durak kodları, numara, ad, enlem, boylam, kaynak
+# Kimliği olan satır OSM kaydını düzeltir: boş alan OSM'deki değeri bırakır, "-" siler (durak kodunda "-": girişi hiç alma).
+# Kimliği olmayan satır yeni giriş ekler. Emin olunmayan numara yazılmaz.
+# OpenStreetMap (ODbL), Vikipedi (CC BY-SA 4.0), istasyon tabelası fotoğrafları (Wikimedia Commons),
+# Metro İstanbul gece metrosu giriş listesi, İBB Açık Veri Portalı (raylı sistem istasyon alanları). Kontrol: 2026-12-31
+374190402			Büyükdere Caddesi			OpenStreetMap sokak adı
+1302508958			Adnan Menderes Bulvarı			OpenStreetMap sokak adı
+1302508963			Adnan Menderes Vatan Bulvarı			OpenStreetMap sokak adı
+1905694185			Hatboyu Caddesi			Vikipedi
+1905694194			Abdülhalik Renda Caddesi			Vikipedi
+2332312547			Tak-ı Zafer Caddesi			OpenStreetMap sokak adı
+2363270652	-					OpenStreetMap, yeraltında
+2364628402			Oto Sanayi			Vikipedi
+2366981659			Adnan Menderes Vatan Bulvarı			OpenStreetMap sokak adı
+2381974207			Kültür Sokağı			OpenStreetMap sokak adı
+2445328007			Bahariye Caddesi			Vikipedi
+2449461112			Haldun Taner Sahnesi			Vikipedi
+2451186856			Moda			Vikipedi
+2451186858			İDO İskelesi			Vikipedi
+2470464528	-					OpenStreetMap, metrobüs peronunun içi
+2526629399			Girne Mahallesi			Vikipedi
+2531803920			Org. İzzettin Aksalur Caddesi			OpenStreetMap sokak adı
+2696305681			Boyacı Mehmet Sokağı			OpenStreetMap sokak adı
+2696305687	rM4-KOZYATAGI	3	İçerenköy Caddesi			istasyon tabelası (Wikimedia Commons), Metro İstanbul giriş listesi (Ekim 2026)
+2696305699	rM4-KOZYATAGI	4	Hal Yolu Caddesi			istasyon tabelası (Wikimedia Commons), Metro İstanbul giriş listesi (Ekim 2026)
+2696305709	rM4-KOZYATAGI	1	Kozyatağı Meydanı			istasyon tabelası (Wikimedia Commons), Metro İstanbul giriş listesi (Ekim 2026)
+2696305716	rM4-KOZYATAGI	2	Kozyatağı Mahallesi			istasyon tabelası (Wikimedia Commons), Metro İstanbul giriş listesi (Ekim 2026)
+2698204655		4	Fikirtepe Mahallesi			istasyon tabelası (Wikimedia Commons)
+2698204667		3	Metrobüs			istasyon tabelası (Wikimedia Commons)
+2698204717			Kartal yönü İETT Durakları			Vikipedi
+2698204735			Ünalan Mahallesi			Vikipedi
+2698204774		2	E-5 Tuzla Yönü			istasyon tabelası (Wikimedia Commons)
+2698204796		1	Baykal Sokak			istasyon tabelası (Wikimedia Commons)
+2698204832			Kartal Yönü İETT Durakları			Vikipedi
+2698204885			Küçükyalı Merkez			Vikipedi
+2698204891			Kartal yönü İETT Durakları			Vikipedi
+2698204944			Zümrütevler Mahallesi			Vikipedi
+2698205028			Bağlarbaşı Mahallesi			Vikipedi
+2766607530			Çeliktepe			Metro İstanbul giriş listesi (Ekim 2026), konumla eşlendi
+2769155481			Kartal yönü İETT Durakları			Vikipedi
+2769155484			Soğanlık Yeni Mahallesi			Vikipedi
+2769155487			İBB Lojmanları			Vikipedi
+2777293148			Büyükdere Caddesi			OpenStreetMap sokak adı
+2831649822			Ulu Caddesi			Metro İstanbul giriş listesi (Ekim 2026), konumla eşlendi
+3076359202			Kadıköy yönü İETT Durakları			Vikipedi
+3212789806			Kadıköy yönü İETT Durakları			Vikipedi
+3212789807			Esenkent Mahallesi			Vikipedi
+3212789808			Aydınevler Mahallesi/AVM			Vikipedi
+3219831137			1536. Sokak			OpenStreetMap sokak adı
+3245289761			Aksaray Meydanı			OpenStreetMap sokak adı
+3453804158	rM2-SISHANE		İstiklal Caddesi			OpenStreetMap, Vikipedi, Metro İstanbul giriş listesi (Ekim 2026)
+3661832936			Meşrutiyet Caddesi			OpenStreetMap sokak adı
+3937514078			Nisbetiye Caddesi			OpenStreetMap sokak adı
+3937514083			Seramik Sokağı			OpenStreetMap sokak adı
+4031703660			Ebussuud Caddesi			OpenStreetMap sokak adı
+4150640227			D100 Pendik Yönü İETT Durakları			Vikipedi
+4424126342	rB1-USKUDAR	2	Otobüs Durakları			istasyon tabelası (Wikimedia Commons)
+4424126343	rB1-USKUDAR	1	Üsküdar Meydanı			istasyon tabelası (Wikimedia Commons)
+4424126346	rM5-USKUDAR	1	Üsküdar Meydanı			istasyon tabelası (Wikimedia Commons)
+4491752364	rM1A-YENIKAPI,rM1B-YENIKAPI,rM2-YENIKAPI,rB1-YENIKAPI	2	Namık Kemal Caddesi			istasyon tabelası (Wikimedia Commons)
+4557372671			Gülsuyu			Vikipedi
+4557372678			Türkan Saylan Kültür Merkezi			Vikipedi
+4557393551			Hastaneler			Vikipedi
+4557393556			AVM			Vikipedi
+4557463942			Adliye			Vikipedi
+4557463961	rM4-HASTANE_ADLIYE	3	İBB Bakım Onarım			OpenStreetMap, Metro İstanbul giriş listesi (Ekim 2026)
+4612351777			İçerenköy Mahallesi			Vikipedi
+4698053633			Yeşilbağlar Mahallesi			Vikipedi
+4698053634			Vergi Daireleri			Vikipedi
+4698053635			Tuzla yönü İETT Durakları			Vikipedi
+4778412528	rM2-SISHANE		Meşrutiyet Caddesi			OpenStreetMap
+4842152980			Libadiye Caddesi			Vikipedi
+4882392594	rM4-AYRILIK_CESMESI,rB1-AYRILIK_CESMESI	1	Hastaneler			Vikipedi
+4882392602	rM4-AYRILIK_CESMESI,rB1-AYRILIK_CESMESI	2	Kızıltoprak			Vikipedi
+4966093147			Mevlana Caddesi			OpenStreetMap sokak adı
+4966093148			Hoca Ahmet Yesevi Caddesi			OpenStreetMap sokak adı
+4966093156			Forum			Vikipedi
+5022629332			Tuzla yönü İETT Durakları			Vikipedi
+5097003187			Çimen Sokağı			OpenStreetMap sokak adı
+5257425381	rM3-MAHMUTBEY,rM7-MAHMUTBEY	-	Bosna Caddesi			istasyon tabelası (Wikimedia Commons): bu kapılar numarasız, OpenStreetMap sokak adı
+5257425382	rM3-MAHMUTBEY,rM7-MAHMUTBEY	-	Mahmutbey Meydanı			istasyon tabelası (Wikimedia Commons)
+5375237933			2423. Sokak			OpenStreetMap sokak adı
+5375237934			2423. Sokak			OpenStreetMap sokak adı
+5473882151	rM1A-YENIKAPI,rM1B-YENIKAPI,rM2-YENIKAPI,rB1-YENIKAPI		Yenikapı Meydanı			Vikipedi
+5473882152	rM1A-YENIKAPI,rM1B-YENIKAPI,rM2-YENIKAPI,rB1-YENIKAPI		Yenikapı Meydanı			Vikipedi
+5473882153	rM1A-YENIKAPI,rM1B-YENIKAPI,rM2-YENIKAPI,rB1-YENIKAPI		Yenikapı Meydanı			Vikipedi
+5473882154	rM1A-YENIKAPI,rM1B-YENIKAPI,rM2-YENIKAPI,rB1-YENIKAPI		Yenikapı Meydanı			Vikipedi
+5557195867			Aydınevler Mahallesi			Vikipedi
+6060047351			D100 Kadıköy Yönü İETT Durakları			Vikipedi
+6190252133			Nuhkuyusu Caddesi			Vikipedi
+6190252159			Altunizade Mahallesi			Vikipedi
+6195421158			Rum Mezarlığı			Vikipedi
+6233349306			Acıbadem Mahallesi			Vikipedi
+6363104473			Harmanlı Sokak			OpenStreetMap sokak adı
+6438269404			Huzurevi			Vikipedi
+6469485851		5	Metrobüs			istasyon tabelası (Wikimedia Commons)
+6497418290			D100 Tuzla yönü İETT Durakları			Vikipedi
+6497418302			Oto Sanayi			Vikipedi
+6497418304			YHT/İDO/Sahil İETT Durakları			Vikipedi
+6497418305			Pendik Köprüsü			Metro İstanbul giriş listesi (Ekim 2026)
+6497418308			Sabiha Gökçen Yönü			Metro İstanbul giriş listesi (Ekim 2026)
+6497689880			D100 Kadıköy Yönü İETT Durakları			Vikipedi
+6497689882			Kartal Meydan Yönü			Vikipedi
+6595154022			D100			Vikipedi
+6595154023			Sahil Bulvarı			Vikipedi
+6742679407	rM3-MAHMUTBEY,rM7-MAHMUTBEY	-	Bosna Caddesi			istasyon tabelası (Wikimedia Commons): bu kapılar numarasız, OpenStreetMap sokak adı
+6742679408	rM3-MAHMUTBEY,rM7-MAHMUTBEY	-	İnönü Caddesi			istasyon tabelası (Wikimedia Commons)
+6761625759			Kırserdar Sokağı			Vikipedi
+6761625760			Yeşilköy Halkalı Caddesi			Vikipedi
+6782905210			Büyük Çamlıca Tepesi			Vikipedi
+6784745030			Bulgurlu Caddesi			Vikipedi
+6795273112	rM5-USKUDAR	4	Harem Sahil Yolu			istasyon tabelası (Wikimedia Commons)
+6795273113	rM5-USKUDAR	3	İskele			istasyon tabelası (Wikimedia Commons)
+6795273114	rM5-USKUDAR	2	Otobüs Durakları			istasyon tabelası (Wikimedia Commons)
+6819634274			Tercüman Caddesi			Vikipedi
+6819639692			AVM			Vikipedi
+6874241386			Fethi Paşa Korusu			Vikipedi
+6874547712			Hürriyet Bulvarı			OpenStreetMap sokak adı
+6897914798			Süleyman Demirel Bulvarı			OpenStreetMap sokak adı
+6929927788			Şişli Etfal			Metro İstanbul giriş listesi (Ekim 2026), konumla eşlendi
+6929927791			Bomonti			Metro İstanbul giriş listesi (Ekim 2026), konumla eşlendi
+6929927792			Nişantaşı			Metro İstanbul giriş listesi (Ekim 2026), konumla eşlendi
+6929927793			Türk Telekom			Metro İstanbul giriş listesi (Ekim 2026), konumla eşlendi
+6966349319			Bebek Dağı Sokağı			OpenStreetMap sokak adı
+7112399753			Sadi Konuralp Caddesi			OpenStreetMap sokak adı
+7112399757			Dr. Bedii Gorbon Sokağı			OpenStreetMap sokak adı
+7112413408			Cumhuriyet Caddesi			OpenStreetMap sokak adı
+7526692757			Madenler Mahallesi			Vikipedi
+7526692774			Baraj yolu Caddesi			Vikipedi
+7526692783			Pazar Yeri			Vikipedi
+7552763636		2	Mehmet Akif Mahallesi			Vikipedi
+7552763651			Otobüs Durakları			Vikipedi
+7556468048			Alışveriş Merkezi			Metro İstanbul giriş listesi (Ekim 2026)
+7556468049			İMES Yönü			Metro İstanbul giriş listesi (Ekim 2026)
+7559612021			Nüfus Müdürlüğü			Vikipedi
+7559612022			Lise			Vikipedi
+7559612029			Kültür Merkezi			Vikipedi
+7559612030			Nüfus Müdürlüğü			Vikipedi
+7559722153			Nato Yolu Caddesi			Vikipedi
+7559722154			Otobüs Durakları			Vikipedi
+7559722157			AVM			Vikipedi
+7559722164			Oto Sanayi			Vikipedi
+7559722168			İŞKUR			Vikipedi
+7559722173			AVM			Vikipedi
+7559722181		3	Tunaboyu Sokağı			istasyon tabelası (Wikimedia Commons)
+7559722183			Ümraniye Çarşı			Vikipedi
+7559742691			Alemdağ Caddesi			Vikipedi
+7559742693			Tantavi Mahallesi			Vikipedi
+7562874673			Metrobüs Doğu			Vikipedi
+7562874675			Çekmeköy Yönü Otobüs Durakları			Vikipedi
+7562874677			Kadıköy Yönü Otobüs Durakları			Vikipedi
+7562886351			Metrobüs Batı			Vikipedi
+7562886354			Alemdağ Yönü Otobüs Durakları			Vikipedi
+7562886359			Burhaniye Mahallesi			Vikipedi
+7562886383		7	Hastane			istasyon tabelası (Wikimedia Commons)
+7563077508			İlahiyat			Vikipedi
+7563077513			Rum Mezarlığı Asansörü			Vikipedi
+7563077518			AVM			Vikipedi
+7573525462	rM1A-ATAKOY_SIRINEVLER,900241,900242		Ataköy			Vikipedi
+7573525465	rM1A-ATAKOY_SIRINEVLER,900241,900242		E-5 Ankara Yönü			Vikipedi
+7573545101	rM1A-ATAKOY_SIRINEVLER,900241,900242		Şirinevler			Vikipedi
+7580243679	900091,900092,rM2-SISLI		Mecidiyeköy Yolu Caddesi			Vikipedi
+7580271786	900091,900092,rM2-SISLI		Merkez Caddesi			OpenStreetMap
+7580271789	rM7-MECIDIYEKOY	2	Metrobüs			istasyon tabelası (Wikimedia Commons)
+7580271792	900091,900092,rM2-SISLI		Otobüs Durakları			Vikipedi
+7580271825	rM7-MECIDIYEKOY	1	Mecidiyeköy Meydanı			istasyon tabelası (Wikimedia Commons)
+7580271840	rM7-MECIDIYEKOY	4	Ortaklar Caddesi			istasyon tabelası (Wikimedia Commons)
+7580271844	rM7-MECIDIYEKOY	3	Büyükdere Caddesi			istasyon tabelası (Wikimedia Commons)
+7592073055			Santral			Vikipedi
+7635342552			Hastane			Vikipedi
+7635342553			Darüşşafaka			Vikipedi
+7635342554			Atatürk Oto Sanayi			Metro İstanbul giriş listesi (Ekim 2026), konumla eşlendi
+7635342558			Güney			Metro İstanbul giriş listesi (Ekim 2026), konumla eşlendi
+7635342559			Kuzey			Metro İstanbul giriş listesi (Ekim 2026), konumla eşlendi
+7635342561			Çeliktepe Sapphire			Metro İstanbul giriş listesi (Ekim 2026), konumla eşlendi
+7635342567	rM2-GAYRETTEPE		Büyükdere Caddesi			OpenStreetMap, OpenStreetMap sokak adı
+7635342568	rM2-GAYRETTEPE		Büyükdere Caddesi			OpenStreetMap, OpenStreetMap sokak adı
+7635342569	-					OpenStreetMap, metrobüs peronunun içi
+7635342570	-					OpenStreetMap, metrobüs peronunun içi
+7635342571	900081,900082,rM2-GAYRETTEPE		Barbaros Bulvarı			OpenStreetMap, Metro İstanbul giriş listesi (Ekim 2026): M2 tünelinin metrobüs yönündeki çıkışları, OpenStreetMap sokak adı
+7635342574	900081,900082,rM2-GAYRETTEPE		Barbaros Bulvarı			OpenStreetMap, Metro İstanbul giriş listesi (Ekim 2026): M2 tünelinin metrobüs yönündeki çıkışları, OpenStreetMap sokak adı
+7635342575	900081,900082,rM2-GAYRETTEPE		Barbaros Bulvarı			OpenStreetMap, Metro İstanbul giriş listesi (Ekim 2026): M2 tünelinin metrobüs yönündeki çıkışları, OpenStreetMap sokak adı
+7635342577			Büyükdere Caddesi			OpenStreetMap sokak adı
+7635342578			Büyükdere Caddesi			OpenStreetMap sokak adı
+7635342579			Büyükdere Caddesi			OpenStreetMap sokak adı
+7635347585			Dolapdere			Metro İstanbul giriş listesi (Ekim 2026), konumla eşlendi
+7635347586			Harbiye			Metro İstanbul giriş listesi (Ekim 2026), konumla eşlendi
+7635347594			Azapkapı			Metro İstanbul giriş listesi (Ekim 2026), konumla eşlendi
+7635347595			Azapkapı			Metro İstanbul giriş listesi (Ekim 2026), konumla eşlendi
+7635347596			Unkapanı			Metro İstanbul giriş listesi (Ekim 2026), konumla eşlendi
+7635347597			Unkapanı			Metro İstanbul giriş listesi (Ekim 2026), konumla eşlendi
+7635347598			16 Mart Şehitleri Caddesi			Metro İstanbul giriş listesi (Ekim 2026), konumla eşlendi
+7635347599			İstanbul Üniversitesi			Metro İstanbul giriş listesi (Ekim 2026), konumla eşlendi
+7646458806		1	Ünalan Mahallesi			istasyon tabelası (Wikimedia Commons)
+7646458874	rM4-UNALAN	2	Alışveriş Merkezi			istasyon tabelası (Wikimedia Commons)
+7658471735			Çemenzar Sokak			OpenStreetMap sokak adı
+7658471737			Çemenzar Sokak			OpenStreetMap sokak adı
+7658471744			Kortanpaşa Sokağı			OpenStreetMap sokak adı
+7658471782			Hatboyu Sokağı			Vikipedi
+7658471790			Eralp Sokağı			Vikipedi
+7658471793			Eralp Sokağı			Vikipedi
+7658471826			Kuzey			Vikipedi
+7658471828			Güney			Vikipedi
+7673925135	rM3-MAHMUTBEY,rM7-MAHMUTBEY	-	Bosna Caddesi			istasyon tabelası (Wikimedia Commons): bu kapılar numarasız, OpenStreetMap sokak adı
+7673925136			Dökümcüler Caddesi			OpenStreetMap sokak adı
+7673925414			Hoca Ahmet Yesevi Caddesi			OpenStreetMap sokak adı
+7673925415			1170. Sokak			OpenStreetMap sokak adı
+7673925416			Mevlana Caddesi			OpenStreetMap sokak adı
+7673925419			2422. Sokak			OpenStreetMap sokak adı
+7673925421			Giyim Koop. Sanayi Sitesi			OpenStreetMap sokak adı
+7673925422			Bedrettin Dalan Bulvarı			OpenStreetMap sokak adı
+7673925423			Bedrettin Dalan Bulvarı			OpenStreetMap sokak adı
+7673925424			Bedrettin Dalan Bulvarı			OpenStreetMap sokak adı
+7673925425			Hürriyet Bulvarı			OpenStreetMap sokak adı
+7673925426			Hürriyet Bulvarı			OpenStreetMap sokak adı
+7673925427			Meşale Caddesi			OpenStreetMap sokak adı
+7673925428			Ömer Seyfettin Bulvarı			OpenStreetMap sokak adı
+7673925429			Ömer Seyfettin Bulvarı			OpenStreetMap sokak adı
+7673925430			Süleyman Demirel Bulvarı			OpenStreetMap sokak adı
+7673925432			Süleyman Demirel Bulvarı			OpenStreetMap sokak adı
+7673925433			Hürriyet Bulvarı			OpenStreetMap sokak adı
+7673925434			Tümsan-2 Sanayi Sitesi Sokak			OpenStreetMap sokak adı
+7673925435			Şeyh Şamil Caddesi			OpenStreetMap sokak adı
+7673925437			Genç Osman Caddesi			OpenStreetMap sokak adı
+7680400110	rB1-USKUDAR	4	Harem Sahil Yolu			istasyon tabelası (Wikimedia Commons)
+7680400120	rB1-USKUDAR	3	Metro			istasyon tabelası (Wikimedia Commons)
+7680400121	rB1-USKUDAR	3	Metro			istasyon tabelası (Wikimedia Commons)
+7685174794			Libadiye Caddesi			Vikipedi
+7685174795		3	Yenisahra Üst Geçidi			istasyon tabelası (Wikimedia Commons)
+7685174796			Bostancı Caddesi			Vikipedi
+7685174797			Altıntepe Mahallesi			Vikipedi
+7685174798			Altayçeşme Mahallesi			Vikipedi
+7685174799			Maltepe Köprüsü			Vikipedi
+7685174800			Kadıköy yönü İETT Durakları			Vikipedi
+7703025794			İstasyon Arkası Sokağı			OpenStreetMap sokak adı
+7703025814			Ankara Caddesi			OpenStreetMap sokak adı
+7703025827			Kargılı Sokağı			OpenStreetMap sokak adı
+7706861112			Koşuyolu Mahallesi			Vikipedi
+7706890877	-					OpenStreetMap, 8820599118 ile aynı asansör
+7710654615		5	Garaj Sokak			istasyon tabelası (Wikimedia Commons)
+7710654616		6	İtfaiye			istasyon tabelası (Wikimedia Commons)
+7710654618			Çağlayan Meydanı			Metro İstanbul giriş listesi (Ekim 2026)
+7710654619			Çağlayan Polis Karakolu			Metro İstanbul giriş listesi (Ekim 2026)
+7710654620			Abide-i Hürriyet Caddesi			Metro İstanbul giriş listesi (Ekim 2026)
+7710654632			Sokullu Caddesi			Metro İstanbul giriş listesi (Ekim 2026)
+7710654633			Hacı Ethem Üktem İlkokulu			Metro İstanbul giriş listesi (Ekim 2026)
+7710654637			Alibeyköy İtfaiye Müdürlüğü			Metro İstanbul giriş listesi (Ekim 2026)
+7710654638			Tevfik Aydeniz Spor Salonu			Metro İstanbul giriş listesi (Ekim 2026)
+7710654639			Atatürk Bulvarı			Metro İstanbul giriş listesi (Ekim 2026)
+7710654640			Veysel Karani Caddesi			Metro İstanbul giriş listesi (Ekim 2026)
+7710654641			Cengiz Topel Caddesi			Metro İstanbul giriş listesi (Ekim 2026)
+7710654642			Atatürk Bulvarı			Metro İstanbul giriş listesi (Ekim 2026)
+7710654643			Neşeli Sokak			Metro İstanbul giriş listesi (Ekim 2026)
+7710654644			Kazım Karabekir Mahallesi			Metro İstanbul giriş listesi (Ekim 2026)
+7710654645			Yeşilpınar Bölge Parkı			Metro İstanbul giriş listesi (Ekim 2026)
+7710654646			Mevlana Mahallesi			Metro İstanbul giriş listesi (Ekim 2026)
+7710654647			Küçükköy A.İ.H.L.			Metro İstanbul giriş listesi (Ekim 2026)
+7710654649			Hekimsuyu Caddesi			Metro İstanbul giriş listesi (Ekim 2026)
+7710654650			Fatih Caddesi			Metro İstanbul giriş listesi (Ekim 2026)
+7710654651			Cebeci Caddesi			Metro İstanbul giriş listesi (Ekim 2026)
+7710654652			Karadeniz Mahallesi			Metro İstanbul giriş listesi (Ekim 2026)
+7710654653			Eski Edirne Asfaltı			Metro İstanbul giriş listesi (Ekim 2026)
+7710654654			Kiptaş-Venezia			Metro İstanbul giriş listesi (Ekim 2026)
+7710654655			Metris Cezaevi			Metro İstanbul giriş listesi (Ekim 2026)
+7710654670			T4 Tramvay Durağı			Metro İstanbul giriş listesi (Ekim 2026)
+7710654671			Giyimkent Caddesi			Metro İstanbul giriş listesi (Ekim 2026)
+7710654672			Tekstilkent-Giyimkent			Metro İstanbul giriş listesi (Ekim 2026)
+7710654673			Tekstilkent Caddesi			Metro İstanbul giriş listesi (Ekim 2026)
+7710654674			Oruç Reis Mahallesi			Metro İstanbul giriş listesi (Ekim 2026)
+7710654675			Yüzyıl Mahallesi			Metro İstanbul giriş listesi (Ekim 2026)
+7710654676	rM7-GOZTEPE		Matbaacılar Sitesi			Metro İstanbul giriş listesi (Ekim 2026)
+7710654677	rM7-GOZTEPE		Yüzyıl Mahallesi			Metro İstanbul giriş listesi (Ekim 2026)
+7710654678	rM7-GOZTEPE		Maslak Caddesi			Metro İstanbul giriş listesi (Ekim 2026)
+7710654679	rM7-GOZTEPE		Göztepe Mahallesi			Metro İstanbul giriş listesi (Ekim 2026)
+7710654680	rM3-MAHMUTBEY,rM7-MAHMUTBEY	1	Göztepe Mahallesi			istasyon tabelası (Wikimedia Commons)
+7710654681	rM3-MAHMUTBEY,rM7-MAHMUTBEY	2	İnönü Caddesi			istasyon tabelası (Wikimedia Commons)
+7721147943	rM1A-YENIKAPI,rM1B-YENIKAPI,rM2-YENIKAPI,rB1-YENIKAPI					OpenStreetMap
+7779220372	-					OpenStreetMap, 2698205028 kapısının yeraltı ucu
+7798600109			Büyükdere Caddesi			OpenStreetMap sokak adı
+7800963484	-					OpenStreetMap, 7635342554 kapısının asansörü
+7801108778			Akgün Caddesi			OpenStreetMap sokak adı
+7801190689	-					OpenStreetMap, 7801190687 ile yan yana asansör
+7801190711			Öz Gül Sokağı			OpenStreetMap sokak adı
+7802111540			Osmangazi Caddesi			OpenStreetMap sokak adı
+7810707006			Çayır Meydanı Caddesi			OpenStreetMap sokak adı
+7810707015			Ulubatlı Alt Geçidi			OpenStreetMap sokak adı
+7810743682			Osmangazi Caddesi			OpenStreetMap sokak adı
+7810790492			Kocatepe			Vikipedi
+7810844202			Terazidere Mahallesi			Vikipedi
+7810844211			Dumlupınar Caddesi			OpenStreetMap sokak adı
+7810844230			Dumlupınar Caddesi			OpenStreetMap sokak adı
+7810960427			General Ali Rıza Gürcan Caddesi			OpenStreetMap sokak adı
+7810995987	rM1A-BAKIRKOY_INCIRLI	1	Osmaniye Mahallesi			istasyon tabelası (Wikimedia Commons)
+7812541806			DTM			Vikipedi
+7812727431			Otopark			Vikipedi
+7814031159	rB1-HALKALI,rB2-HALKALI					OpenStreetMap
+7820218141			Tak-ı Zafer Caddesi			OpenStreetMap sokak adı
+7829598696			Metro Sokağı			OpenStreetMap sokak adı
+7829598705			Metris - Esenler Bağlantı Yolu			OpenStreetMap sokak adı
+7829619375			373. Sokak			OpenStreetMap sokak adı
+7829619381			371. Sokak			OpenStreetMap sokak adı
+7840385541			Doğanbey Caddesi			OpenStreetMap sokak adı
+7840385545			Doğanbey Caddesi			OpenStreetMap sokak adı
+7840385582			Esenler Caddesi			OpenStreetMap sokak adı
+8046806016			Cumhuriyet Caddesi			Vikipedi
+8046806017			Bağdat Caddesi			Vikipedi
+8050593452	rM7-KAGITHANE	2	Eyüpsultan Caddesi			Vikipedi
+8050593453	rM7-KAGITHANE	1	Cendere Caddesi			Vikipedi
+8050612013			Nurtepe Camii			Metro İstanbul giriş listesi (Ekim 2026)
+8050618328			Mareşal Fevzi Çakmak Caddesi			Metro İstanbul giriş listesi (Ekim 2026)
+8050618371			Galeri Caddesi			Metro İstanbul giriş listesi (Ekim 2026)
+8085804061			Abdi İpekçi Caddesi			Metro İstanbul giriş listesi (Ekim 2026)
+8408227934	900081,900082,rM2-GAYRETTEPE					OpenStreetMap, Metro İstanbul giriş listesi (Ekim 2026): M2 tünelinin metrobüs yönündeki çıkışları
+8486048387			Hatboyu Caddesi			Vikipedi
+8486048393			Hatboyu Caddesi			Vikipedi
+8486052726			İstasyon Caddesi			Vikipedi
+8486052741			İstasyon Caddesi			Vikipedi
+8486052742			Hatboyu Caddesi			Vikipedi
+8486078742			Valilik Yolu Caddesi			Vikipedi
+8486078746			Çekmece İstanbul Caddesi			Vikipedi
+8486126419			Halkalı Caddesi			Vikipedi
+8486126424			Eski Havaalanı Caddesi			Vikipedi
+8486128852			Rauf Orbay Caddesi			Vikipedi
+8486128857			Yeşilyurt İstasyon Caddesi			Vikipedi
+8486197567	rB1-BAKIRKOY		Kitapçılar			Vikipedi
+8486197579	rB1-BAKIRKOY		Meydan			Vikipedi
+8486197580	rB1-BAKIRKOY		Meydan			Vikipedi
+8486224322	rB1-ATAKOY					OpenStreetMap
+8486231071			Rıfkı Işık Sokağı			Vikipedi
+8486231080			10 Temmuz Caddesi			Vikipedi
+8486271681			Kadıköy Belediyesi			Vikipedi
+8486271706			Fenerbahçe Mahallesi			Vikipedi
+8503470371			Yakamoz Sokağı			OpenStreetMap sokak adı
+8503516652			Prof. Dr. Ali Nihat Tarlan Caddesi			OpenStreetMap sokak adı
+8503516678			Bağdat Caddesi			OpenStreetMap sokak adı
+8503551708			Hatboyu Caddesi			Vikipedi
+8503551709			Turgut Özal Bulvarı			Vikipedi
+8503588196			Dilekli Sokağı			Vikipedi
+8503588197			Turgut Özal Bulvarı			Vikipedi
+8503617680			Üsküdar Caddesi			Vikipedi
+8503617686			Neyzen Tevfik Caddesi			Vikipedi
+8503617687			Neyzen Tevfik Caddesi			Vikipedi
+8503634607			Bağdat Caddesi			Vikipedi
+8503636104			Fabrikalar Çıkmazı Sokağı			Vikipedi
+8503636105			Medrese Sokağı			Vikipedi
+8503636429			Bağdat Caddesi			Vikipedi
+8503636430			Elzem Sokağı			Vikipedi
+8503647258			GTÜ Kuzey			Vikipedi
+8503647259			GTÜ Güney			Vikipedi
+8503702706			Ethem Paşa Caddesi			Vikipedi
+8503702715			Ethem Paşa Caddesi			Vikipedi
+8503736835			Şehit Abdullah Horoz Caddesi			Vikipedi
+8503736841			Şehit Abdullah Horoz Caddesi			Vikipedi
+8503872445			Harmanlı Sokak			OpenStreetMap sokak adı
+8503985497			Bağdat Caddesi – Sahil Bulvarı			Vikipedi
+8503999022			Bağdat Caddesi – Sahil Bulvarı			Vikipedi
+8503999024			Bağdat Caddesi – Sahil Bulvarı			Vikipedi
+8503999034			Bağdat Caddesi – Sahil Bulvarı			Vikipedi
+8503999036			Liman Caddesi – Tersane			Vikipedi
+8504003121			İbni Sina Caddesi			Vikipedi
+8504003137			Erol Kaya Caddesi			Vikipedi
+8504030155			Abdülhalik Renda Caddesi			Vikipedi
+8504030157			Abdülhalik Renda Caddesi			Vikipedi
+8504030159			Abdülhalik Renda Caddesi			Vikipedi
+8507776282			Meydan			Vikipedi
+8507776283			Ankara Caddesi			Vikipedi
+8507778899			Üsküdar Caddesi - Adliye			Vikipedi
+8507778900			Üsküdar Caddesi - Adliye			Vikipedi
+8507785220			Üsküdar Caddesi			Vikipedi
+8507785221			Tekel Caddesi			Vikipedi
+8507813927			Tekel Caddesi - Derya Sokağı			Vikipedi
+8507813940			Tekel Caddesi - Derya Sokağı			Vikipedi
+8507813942			Tekel Caddesi - Derya Sokağı			Vikipedi
+8507820221			Manolya Sokağı			Vikipedi
+8507820224			İstasyon Caddesi			Vikipedi
+8623056157			Topkapı Otobüs Durağı			OpenStreetMap sokak adı
+8623056160			Topkapı Otobüs Durağı			OpenStreetMap sokak adı
+8777359712			Mehmet Akif Mahallesi			Vikipedi
+8789621190			Alışveriş Merkezi			Vikipedi
+8820599118			Vergi Denetim Kurulu			Vikipedi
+8845874499			Mostar Bulvarı			Vikipedi
+8853999139			Büyükdere Caddesi			OpenStreetMap sokak adı
+8907971598			T5 Tramvay Bağlantısı			Metro İstanbul giriş listesi (Ekim 2026)
+9558472999	rM9-ATAKOY,rB1-ATAKOY	2	Ataköy 7-8. Kısım			istasyon tabelası (Wikimedia Commons)
+9633093221	rM11-KAGITHANE	1	Kağıthane Meydanı			Vikipedi
+10056366637			BOTAŞ Parkı			Vikipedi
+10056366640			Hastane			Vikipedi
+10056366643			Mimar Sinan Caddesi			Vikipedi
+10056366646			Yayalar Mahallesi			Vikipedi
+10056366649			Üniversite			Vikipedi
+10056366657			Hastane			Vikipedi
+10056366658			Ankara Caddesi			Vikipedi
+10056366671			Hotel			Metro İstanbul giriş listesi (Ekim 2026)
+10056366672			İç Hatlar CIP Salonu			Metro İstanbul giriş listesi (Ekim 2026)
+10191775398	rM9-ATAKOY,rB1-ATAKOY	1	Ataköy 5-6. Kısım			istasyon tabelası (Wikimedia Commons)
+10266188554			Metrobüs			Metro İstanbul giriş listesi (Ekim 2026)
+10279873799			Dikilitaş Mahallesi			Vikipedi
+10279873800			Yıldız Mahallesi			Vikipedi
+10279893926			Parseller Mahallesi			Vikipedi
+10279893927			Erguvan Sokak			Vikipedi
+10279893928			Aşağı Dudullu Mahallesi			Vikipedi
+10279893930			Dudullu OSB			Vikipedi
+10279893931			Türk-İş Blokları			Vikipedi
+10279893932			Kayışdağı Mahallesi			Vikipedi
+10279893933			İçerenköy			Vikipedi
+10279893934			Küçükbakkalköy Mahallesi			Vikipedi
+10279893935	rM8-KOZYATAGI	1	E-5 Yan Yol			istasyon tabelası (Wikimedia Commons)
+10279893936			Kazasker			Vikipedi
+10279893937			Şenesenevler			Vikipedi
+10279893938			Bostancı Sahil			Metro İstanbul giriş listesi (Ekim 2026)
+10286508942			Gayrettepe Mahallesi			Metro İstanbul giriş listesi (Ekim 2026)
+10286508943			Gayrettepe Emniyet Müdürlüğü			Metro İstanbul giriş listesi (Ekim 2026)
+10289730395			Şerifali Mahallesi			Vikipedi
+10572344021			Üniversite Hastane			Vikipedi
+10572344022			Kıyı Emniyet Müdürlüğü			Vikipedi
+10572388483			Göktürk Fidanlığı			Vikipedi
+10572408770			Kemerburgaz Mahallesi			Vikipedi
+10572435032		1	İstanbul Caddesi			Vikipedi, konumla eşlendi
+10572435034		2	AVM			Vikipedi, eleme yoluyla
+10597179609			İstanbul Havalimanı			Vikipedi
+10597179615			İstanbul Havalimanı			Vikipedi
+10597179971			Kargo Terminali			Vikipedi
+10796934445			Kayaşehir Bulvarı			Vikipedi
+10796934446			Kayaşehir Meydanı			Vikipedi
+10796934447			Kayaşehir Bulvarı			Vikipedi
+10796934448			Şehir Hastanesi			Vikipedi
+10796934449			Başakşehir Mahallesi			Vikipedi
+10796934450			Akif İnan Anadolu İHL			Vikipedi
+10796934451			Mimar Kemalettin Bulvarı			Vikipedi
+10804690535			D Blok			Vikipedi
+10942798042	rM4-AYRILIK_CESMESI,rB1-AYRILIK_CESMESI	3	Alışveriş Merkezi			Vikipedi
+10961521851			Akşemsettin Mahallesi			Metro İstanbul giriş listesi (Ekim 2026)
+10982395024			Kartal yönü İETT Durakları			Vikipedi
+11024133064			İstanbul Caddesi			Vikipedi
+11040345471	rM1A-YENIKAPI,rM1B-YENIKAPI,rM2-YENIKAPI,rB1-YENIKAPI	3	Langa Bostanları Sokağı			istasyon tabelası (Wikimedia Commons)
+11046283829	rM1A-YENIKAPI,rM1B-YENIKAPI,rM2-YENIKAPI,rB1-YENIKAPI					OpenStreetMap
+11163277501			Demirhane Caddesi			Vikipedi
+11163277503			Zübeyde Hanım Caddesi			Vikipedi
+11315126508			Havalimanı			Metro İstanbul giriş listesi (Ekim 2026)
+11479370739			Giyim Koop. Sanayi Sitesi			OpenStreetMap sokak adı
+11487134827			Suadiye			Vikipedi
+11487176224			19 Mayıs Mahallesi			Vikipedi
+11556659370	rB1-BAKIRKOY		Kitapçılar			Vikipedi
+11565406964	rM11-GAYRETTEPE	1	Barbaros Bulvarı			istasyon tabelası (Wikimedia Commons)
+11565407549	rM11-GAYRETTEPE	2	Villa Caddesi			istasyon tabelası (Wikimedia Commons)
+11716832559			İskele/Marina			Vikipedi
+11716832560			Baruthane Millet Bahçesi			Vikipedi
+11716832561			Marmaray			Vikipedi
+11716832564			Cumhuriyet Meydanı			Vikipedi
+11716832565			İBB Bakırköy Sanat			Vikipedi
+11716832566			Otobüs Durakları			Vikipedi
+11716837873			İzzettin Çalışlar Caddesi			Vikipedi
+11716837874			Naci Kasım Caddesi			Vikipedi
+11716837877			Bağcılar Caddesi			Vikipedi
+11716837878			İSKİ			Vikipedi
+11716837879			Yıldıztepe Mahallesi			Vikipedi
+11716837880			Mehmet Akif Bulvarı			Vikipedi
+11729987464			Ataköy 7-8-9-10. Kısım			Metro İstanbul giriş listesi (Ekim 2026)
+11730401585			Ankara Caddesi			Vikipedi
+11730731009	rM3-INCIRLI	2	Metrobüs			istasyon tabelası (Wikimedia Commons)
+11730829842			Kazım Karabekir Mahallesi			Vikipedi
+11734847540			Osmangazi Mahallesi			Vikipedi
+11734866210			Sancaktepe Belediyesi			Vikipedi
+11738397953			Sanayi Caddesi			Vikipedi
+11738397954			29 Ekim Caddesi			Vikipedi
+11738397967			29 Ekim Caddesi			Vikipedi
+11738397968			15 Temmuz Mahallesi			Vikipedi
+11738454269	rM9-HALKALI_CADDESI	4	Hürriyet Caddesi			istasyon tabelası (Wikimedia Commons)
+11738454270	rM9-HALKALI_CADDESI	1	Mahmutbey Mahallesi			istasyon tabelası (Wikimedia Commons)
+11738454271	rM9-HALKALI_CADDESI	2	Bahar Caddesi			istasyon tabelası (Wikimedia Commons): OSM 3 yazıyor
+11738454272			Yunus Emre Caddesi			Vikipedi
+11738454273			Atatürk Mahallesi			Vikipedi
+11746565105		1	İETT Peronları			Vikipedi, konumla eşlendi
+11746565106		2	Atatürk Caddesi			Vikipedi, konumla eşlendi
+11746565107		1	Arnavutköy Şehir Parkı			istasyon tabelası (Wikimedia Commons)
+11746565108		2	Arnavutköy Devlet Hastanesi			istasyon tabelası (Wikimedia Commons)
+11781404272			Marmaray			Metro İstanbul giriş listesi (Ekim 2026)
+11889433512			Yeni Çamlıca			Vikipedi
+11889433529			Yenişehir Mahallesi			Vikipedi
+11889490220			Üniversite			Vikipedi
+12051458622	rM3-INCIRLI	1	Bahçelievler Merkez Mahallesi			istasyon tabelası (Wikimedia Commons)
+12051458625	rM3-INCIRLI	3	Osmaniye Mahallesi			istasyon tabelası (Wikimedia Commons)
+12051458627	rM1A-BAKIRKOY_INCIRLI	2	M3 Bakırköy-Kayaşehir			istasyon tabelası (Wikimedia Commons)
+12106504332	rM3-INCIRLI	3	Osmaniye Mahallesi			istasyon tabelası (Wikimedia Commons)
+12146134151			Mimar Sinan Caddesi			Vikipedi
+12149965268			Altgeçit			Vikipedi
+12158218719			İspark			Vikipedi
+12521137630			Meydan Park			Vikipedi
+12542352082			Adem Yavuz Mahallesi			Vikipedi
+12569548790			Su Deposu			Vikipedi
+12569548791			İnönü Mahallesi			Vikipedi
+12660716175	rM1A-YENIKAPI,rM1B-YENIKAPI,rM2-YENIKAPI,rB1-YENIKAPI					OpenStreetMap
+12660716185	rM1A-YENIKAPI,rM1B-YENIKAPI,rM2-YENIKAPI,rB1-YENIKAPI	1	Gazi Mustafa Kemal Paşa Caddesi			istasyon tabelası (Wikimedia Commons)
+12723896223			Altıntepe Mahallesi			Vikipedi
+12723896267			Gümrük			Vikipedi
+13123448698	rM1A-YENIKAPI,rM1B-YENIKAPI,rM2-YENIKAPI,rB1-YENIKAPI					OpenStreetMap
+13196370483			Alışveriş Merkezi			Vikipedi
+13203617509			Kıbrıs Caddesi			Vikipedi
+13203617521			Pazar Yeri			Vikipedi
+13389777229	-					OpenStreetMap, metrobüs peronunun içi
+13754458277			Sarıgazi Mahallesi			Vikipedi
+13754519711			Veysel Karani Mahallesi			Vikipedi
+13754519727			Hasanpaşa Mahallesi			Vikipedi
+13754519730			Abdurrahmangazi Mahallesi			Vikipedi
+13754519752			Mehmet Akif Mahallesi			Vikipedi
+13873707405			Çamlı Sokağı			OpenStreetMap sokak adı
+13945900966			İETT Peronları			Vikipedi
+13945900987			Üniversite			Vikipedi
+13945962501			Kayaşehir			Vikipedi
+13945982888			Kayaşehir Meydan			Vikipedi
+13946135142			TOKİ Kayaşehir MTAL			Vikipedi
+13946135150			Güzel Sanatlar Lisesi			Vikipedi
+13946184621	rM11-OLIMPIYATKOY	1	Olimpiyat Metro İstasyonu			OpenStreetMap, Metro İstanbul giriş listesi (Ekim 2026)
+13946184628	rM11-OLIMPIYATKOY	2	Atatürk Olimpiyat Stadı			OpenStreetMap, Metro İstanbul giriş listesi (Ekim 2026)
+13946206562	rM11-HALKALI	2	Gar			Vikipedi
+13946206577	rM11-HALKALI	1	Yarımburgaz Caddesi			Vikipedi
+13946217267			Okullar			Vikipedi
+13946217289			Halkalı Stadı			Vikipedi
+14004133255		1	İETT Peronları			Vikipedi, konumla eşlendi
+14256058147			Üniversite			Metro İstanbul giriş listesi (Ekim 2026), konumla eşlendi
+14318281146			Meclis Mahallesi			Metro İstanbul giriş listesi (Ekim 2026)
+14338925742	-					OpenStreetMap: adı Temapark İstasyonu, Halkalı Stadı'nın kapısı değil
+14353113277	rM4-KOZYATAGI	5	Alışveriş Merkezi			istasyon tabelası (Wikimedia Commons), Metro İstanbul giriş listesi (Ekim 2026)
+14374666941		4	İETT Aktarma Merkezi			Metro İstanbul giriş listesi (Ekim 2026)
+14413577693	-					OpenStreetMap, 7646458874 ile aynı kapı
+14491673197	rM12-TUTUNCU_MEHMET_EFENDI	2	Marmaray İstasyonu			Vikipedi
+14502553390			Bağdat Caddesi			Vikipedi
+14502553391			Caddebostan Mahallesi			Vikipedi
+14502553393			Göztepe Mahallesi			Vikipedi
+14502553394		2	Erenköy Mahallesi			istasyon tabelası (Wikimedia Commons)
+14502553395		1	Sahrayıcedit Mahallesi			istasyon tabelası (Wikimedia Commons)
+14502553396		4	Barbaros Mahallesi			istasyon tabelası (Wikimedia Commons)
+14502553399			Atay Caddesi			Vikipedi
+14502553400			Site Mahallesi			Vikipedi
+14502559501		5	Ümraniye Belediyesi			istasyon tabelası (Wikimedia Commons)
+14502559502		1	Elmalıkent Mahallesi			istasyon tabelası (Wikimedia Commons)
+14513170547		4	Fatih Sultan Mehmet Caddesi			istasyon tabelası (Wikimedia Commons)
+14519392395		3	Batı Meydan	41.001071	29.109808	OpenStreetMap yaya yolları, istasyon tabelası (Wikimedia Commons)
+14519392396		2	Doğu Meydan	40.999372	29.112695	OpenStreetMap yaya yolları, istasyon tabelası (Wikimedia Commons)
+14519406435	rM12-FINANS_MERKEZI	1	Barbaros Mahallesi			istasyon tabelası (Wikimedia Commons)
+14522699155	-					OpenStreetMap: adı Temapark İstasyonu, Halkalı Stadı'nın kapısı değil
+14522699156	-					OpenStreetMap: adı Temapark İstasyonu, Halkalı Stadı'nın kapısı değil
+	rM8-KOZYATAGI	2	M4 ve Otobüs Durakları	40.975630	29.099106	istasyon tabelası (Wikimedia Commons): M4 altgeçidinin meydan kapısı
+	rM5-KISIKLI	2		41.022445	29.062383	OpenStreetMap sokak asansörleri, Metro İstanbul giriş listesi (Ekim 2026)
+	rM1A-ZEYTINBURNU	1	Tramvay	41.001625	28.890223	OpenStreetMap yaya yolları, Vikipedi
+	rM1A-ZEYTINBURNU,900211,900212	2	E-5 Tuzla Yönü	41.002477	28.889581	OpenStreetMap yaya yolları, Vikipedi
+	rM9-HALKALI_CADDESI	3	İkitelli Kavşağı	41.045979	28.806647	İBB Açık Veri istasyon alanları (konum), istasyon tabelası (Wikimedia Commons) (numara ve ad)
+	900011,900012			40.991556	29.037617	OpenStreetMap yaya yolları
+	900011,900012			40.990575	29.038639	OpenStreetMap yaya yolları
+	900021,900022		Fikirtepe	40.994447	29.049037	OpenStreetMap yaya yolları, Vikipedi
+	900021,900022		Fikirtepe	40.993944	29.049378	OpenStreetMap yaya yolları, Vikipedi
+	900021,900022		Altgeçit	40.993832	29.046402	OpenStreetMap yaya yolları, Vikipedi
+	900021,900022		Altgeçit	40.993371	29.046544	OpenStreetMap yaya yolları, Vikipedi
+	900031,900032		İETT Peronları	40.999240	29.057332	OpenStreetMap yaya yolları, Vikipedi
+	900031,900032		Uzunçayır	40.999488	29.056835	OpenStreetMap yaya yolları
+	900041,900042		Erkan Ocaklı Sokağı	41.015329	29.056918	OpenStreetMap yaya yolları
+	900041,900042		Acıbadem Caddesi	41.014808	29.056282	OpenStreetMap yaya yolları
+	900051,900052		Metro	41.022116	29.047881	OpenStreetMap yaya yolları, Vikipedi
+	900051,900052		Metro	41.022432	29.048526	OpenStreetMap yaya yolları, Vikipedi
+	900051,900052		Altunizade	41.020783	29.048611	OpenStreetMap yaya yolları
+	900051,900052		Küçük Çamlıca Mahallesi	41.021101	29.049947	OpenStreetMap yaya yolları, Vikipedi
+	900061,900062		Burhaniye	41.031899	29.047727	OpenStreetMap yaya yolları, Vikipedi
+	900071,900072		Nakkaştepe Semti	41.036062	29.043030	OpenStreetMap yaya yolları
+	900071,900072		Fıstıklı Mescit Sokağı	41.036375	29.044971	OpenStreetMap yaya yolları
+	900081,900082			41.065746	29.014217	OpenStreetMap yaya yolları
+	900081,900082		Barbaros Bulvarı	41.065880	29.012621	OpenStreetMap yaya yolları
+	900091,900092		E-5 Tuzla Yönü	41.066699	28.991009	OpenStreetMap yaya yolları, Vikipedi
+	900091,900092		E-5 Silivri Yönü	41.067532	28.990903	OpenStreetMap yaya yolları, Vikipedi
+	900101,900102		E-5 Silivri Yönü	41.067916	28.979678	OpenStreetMap yaya yolları, Vikipedi
+	900101,900102		E-5 Tuzla Yönü	41.067031	28.980214	OpenStreetMap yaya yolları, Vikipedi
+	900111,900112		E-5 Silivri Yönü	41.067559	28.975194	OpenStreetMap yaya yolları, Vikipedi
+	900111,900112		E-5 Tuzla Yönü	41.066971	28.974746	OpenStreetMap yaya yolları, Vikipedi
+	900121,900122		Dereyolu Caddesi	41.063370	28.968570	OpenStreetMap yaya yolları, Vikipedi
+	900131,900132		Örnektepe Mahallesi	41.055668	28.958499	OpenStreetMap yaya yolları, Vikipedi
+	900131,900132		Fetihtepe Mahallesi	41.055134	28.959535	OpenStreetMap yaya yolları, Vikipedi
+	900131,900132		E-5 Silivri Yönü	41.056983	28.961374	OpenStreetMap yaya yolları, Vikipedi
+	900131,900132		Hanımeli Sokağı	41.057259	28.961141	OpenStreetMap yaya yolları
+	900131,900132		E-5 Tuzla Yönü	41.056383	28.961650	OpenStreetMap yaya yolları, Vikipedi
+	900141,900142		Köprü altı	41.048463	28.945339	OpenStreetMap yaya yolları, Vikipedi
+	900141,900142		Köprü altı	41.047831	28.945827	OpenStreetMap yaya yolları, Vikipedi
+	900141,900142		E-5 Silivri Yönü	41.049637	28.946534	OpenStreetMap yaya yolları, Vikipedi
+	900141,900142		E-5 Tuzla Yönü	41.048986	28.947483	OpenStreetMap yaya yolları, Vikipedi
+	900151,900152		E-5 Silivri Yönü	41.038748	28.936878	OpenStreetMap yaya yolları, Vikipedi
+	900151,900152		Milli Egemenlik Parkı	41.038855	28.936166	OpenStreetMap yaya yolları, Vikipedi
+	900151,900152		E-5 Tuzla Yönü	41.038004	28.937263	OpenStreetMap yaya yolları, Vikipedi
+	900161,900162		Şehitlik	41.034691	28.930950	OpenStreetMap yaya yolları, Vikipedi
+	900161,900162		Şehitlik	41.034197	28.931479	OpenStreetMap yaya yolları, Vikipedi
+	900161,900162		Rami Caddesi	41.033244	28.928608	OpenStreetMap yaya yolları, Vikipedi
+	900161,900162		Rami Caddesi	41.032743	28.929025	OpenStreetMap yaya yolları, Vikipedi
+	900171,900172		Topkapı Caddesi	41.024275	28.921727	OpenStreetMap yaya yolları, Vikipedi
+	900181,900182		E-5 Silivri Yönü	41.020597	28.917288	OpenStreetMap yaya yolları, Vikipedi
+	900181,900182		E-5 Tuzla Yönü	41.020226	28.918051	OpenStreetMap yaya yolları, Vikipedi
+	900191,900192		E-5 Silivri Yönü	41.016780	28.910684	OpenStreetMap yaya yolları, Vikipedi
+	900191,900192		E-5 Yanyol	41.016905	28.910492	OpenStreetMap yaya yolları, Vikipedi
+	900191,900192		E-5 Tuzla Yönü	41.015998	28.910990	OpenStreetMap yaya yolları, Vikipedi
+	900201,900202		E-5 Silivri Yönü	41.007514	28.896619	OpenStreetMap yaya yolları, Vikipedi
+	900201,900202		Demirciler	41.007266	28.897438	OpenStreetMap yaya yolları, Vikipedi
+	900211,900212		E-5 Silivri Yönü	41.003921	28.890200	OpenStreetMap yaya yolları, Vikipedi
+	900221,900222		E-5 Silivri Yönü	40.999061	28.874885	OpenStreetMap yaya yolları, Vikipedi
+	900221,900222		E-5 Tuzla Yönü	40.998103	28.875237	OpenStreetMap yaya yolları, Vikipedi
+	900221,900222		E-5 Silivri Yönü	40.998363	28.872544	OpenStreetMap yaya yolları, Vikipedi
+	900221,900222		E-5 Tuzla Yönü	40.997549	28.872860	OpenStreetMap yaya yolları, Vikipedi
+	900231,900232		E-5 Silivri Yönü	40.995620	28.863919	OpenStreetMap yaya yolları, Vikipedi
+	900231,900232		E-5 Tuzla Yönü	40.995053	28.864490	OpenStreetMap yaya yolları, Vikipedi
+	900251,900252		E-5 Silivri Yönü	40.992834	28.830922	OpenStreetMap yaya yolları, Vikipedi
+	900251,900252		E-5 Tuzla Yönü	40.992302	28.831274	OpenStreetMap yaya yolları, Vikipedi
+	900251,900252		E-5 Tuzla Yönü	40.991749	28.835575	OpenStreetMap yaya yolları, Vikipedi
+	900251,900252		E-5 Silivri Yönü	40.992750	28.834267	OpenStreetMap yaya yolları, Vikipedi
+	900251,900252			40.993100	28.834670	OpenStreetMap yaya yolları
+	900261,900262		E-5 Silivri Yönü	40.998949	28.798570	OpenStreetMap yaya yolları, Vikipedi
+	900261,900262		E-5 Tuzla Yönü	40.998551	28.799098	OpenStreetMap yaya yolları, Vikipedi
+	900261,900262		E-5 Silivri Yönü	40.998290	28.797408	OpenStreetMap yaya yolları, Vikipedi
+	900261,900262		E-5 Tuzla Yönü	40.997809	28.797960	OpenStreetMap yaya yolları, Vikipedi
+	900261,900262		Şehit Özgür Güven Caddesi	40.999136	28.796899	OpenStreetMap yaya yolları
+	900271,900272		E-5 Silivri Yönü	40.995304	28.794858	OpenStreetMap yaya yolları, Vikipedi
+	900271,900272		E-5 Tuzla Yönü	40.994912	28.795587	OpenStreetMap yaya yolları, Vikipedi
+	900281,900282		E-5 Silivri Yönü	40.987971	28.790477	OpenStreetMap yaya yolları, Vikipedi
+	900281,900282		E-5 Silivri Yönü	40.986434	28.786688	OpenStreetMap yaya yolları, Vikipedi
+	900281,900282		E-5 Tuzla Yönü	40.985918	28.786905	OpenStreetMap yaya yolları, Vikipedi
+	900281,900282		E-5 Tuzla Yönü	40.987390	28.790990	OpenStreetMap yaya yolları, Vikipedi
+	900291,900292		E-5 Silivri Yönü	40.985799	28.781748	OpenStreetMap yaya yolları, Vikipedi
+	900291,900292		E-5 Tuzla Yönü	40.984899	28.782812	OpenStreetMap yaya yolları, Vikipedi
+	900291,900292		E-5 Tuzla Yönü	40.984866	28.782241	OpenStreetMap yaya yolları, Vikipedi
+	900301,900302		E-5 Silivri Yönü	40.986629	28.769037	OpenStreetMap yaya yolları, Vikipedi
+	900301,900302		E-5 Tuzla Yönü	40.986008	28.769409	OpenStreetMap yaya yolları, Vikipedi
+	900311,900312		E-5 Silivri Yönü	40.978263	28.745087	OpenStreetMap yaya yolları, Vikipedi
+	900311,900312		E-5 Tuzla Yönü	40.977866	28.745620	OpenStreetMap yaya yolları, Vikipedi
+	900321,900322		E-5 Silivri Yönü	40.980710	28.731584	OpenStreetMap yaya yolları, Vikipedi
+	900321,900322		E-5 Tuzla Yönü	40.980274	28.730971	OpenStreetMap yaya yolları, Vikipedi
+	900321,900322		E-5 Silivri Yönü	40.978981	28.734288	OpenStreetMap yaya yolları, Vikipedi
+	900321,900322		E-5 Tuzla Yönü	40.978732	28.733666	OpenStreetMap yaya yolları, Vikipedi
+	900331,900332		E-5 Silivri Yönü	40.984236	28.725410	OpenStreetMap yaya yolları, Vikipedi
+	900331,900332		İstanbul Üniversitesi-Cerrahpaşa	40.984600	28.725654	OpenStreetMap yaya yolları, Vikipedi
+	900331,900332		E-5 Tuzla Yönü	40.983725	28.724884	OpenStreetMap yaya yolları, Vikipedi
+	900341,900342		E-5 Silivri Yönü	40.990892	28.713936	OpenStreetMap yaya yolları, Vikipedi
+	900341,900342		E-5 Tuzla Yönü	40.990507	28.713257	OpenStreetMap yaya yolları, Vikipedi
+	900351,900352		E-5 Silivri Yönü	40.995345	28.706216	OpenStreetMap yaya yolları, Vikipedi
+	900351,900352		E-5 Tuzla Yönü	40.995091	28.705023	OpenStreetMap yaya yolları, Vikipedi
+	900361,900362		E-5 Silivri Yönü	41.000191	28.694134	OpenStreetMap yaya yolları, Vikipedi
+	900361,900362		E-5 Tuzla Yönü	40.999443	28.693960	OpenStreetMap yaya yolları, Vikipedi
+	900371,900372		E-5 Silivri Yönü	41.004171	28.685953	OpenStreetMap yaya yolları, Vikipedi
+	900371,900372		E-5 Tuzla Yönü	41.003738	28.685423	OpenStreetMap yaya yolları, Vikipedi
+	900381,900382		E-5 Silivri Yönü	41.006316	28.673672	OpenStreetMap yaya yolları, Vikipedi
+	900381,900382		E-5 Tuzla Yönü	41.005685	28.673252	OpenStreetMap yaya yolları, Vikipedi
+	900391,900392		E-5 Silivri Yönü	41.007091	28.664538	OpenStreetMap yaya yolları, Vikipedi
+	900391,900392		E-5 Tuzla Yönü	41.006307	28.664476	OpenStreetMap yaya yolları, Vikipedi
+	900401,900402		E-5 Silivri Yönü	41.009779	28.657428	OpenStreetMap yaya yolları, Vikipedi
+	900401,900402		E-5 Silivri Yönü	41.009577	28.657961	OpenStreetMap yaya yolları, Vikipedi
+	900401,900402		E-5 Tuzla Yönü	41.009029	28.657453	OpenStreetMap yaya yolları, Vikipedi
+	900411,900412		Meydan	41.011866	28.650906	OpenStreetMap yaya yolları, Vikipedi
+	900421,900422		E-5 Silivri Yönü	41.015795	28.641450	OpenStreetMap yaya yolları, Vikipedi
+	900421,900422		E-5 Tuzla Yönü	41.015478	28.640696	OpenStreetMap yaya yolları, Vikipedi
+	900431,900432		E-5 Silivri Yönü	41.019382	28.632056	OpenStreetMap yaya yolları, Vikipedi
+	900431,900432		E-5 Tuzla Yönü	41.018879	28.631630	OpenStreetMap yaya yolları, Vikipedi
+	900441,900442		E-5 Silivri Yönü	41.022643	28.626319	OpenStreetMap yaya yolları, Vikipedi
+	900441,900442		E-5 Tuzla Yönü	41.021275	28.626041	OpenStreetMap yaya yolları, Vikipedi
+	900441,900442		E-5 Yanyol	41.020973	28.625667	OpenStreetMap yaya yolları, Vikipedi
+	900441,900442		Aras Sokağı	41.022276	28.623568	OpenStreetMap yaya yolları

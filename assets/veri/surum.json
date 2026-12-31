@@ -1,0 +1,20 @@
+{
+ "tarih": "2026-12-31",
+ "hatlar": 1253,
+ "duraklar": 20346,
+ "guzergahlar": 2530,
+ "turler": {
+  "minibus": 317,
+  "vapur": 58,
+  "dolmus": 58,
+  "metro": 12,
+  "otobus": 768,
+  "metrobus": 10,
+  "tramvay": 6,
+  "funikuler": 4,
+  "teleferik": 2,
+  "marmaray": 2,
+  "havalimani": 16
+ },
+ "paket": "2026-12-31T15:49"
+}
